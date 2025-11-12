@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Table
 @Entity
@@ -21,18 +23,34 @@ public class Colaborador {
     Long telefone;
     String endereco;
 
+    @ManyToMany
+    @JoinTable(
+            name = "colaborador_beneficio",
+            joinColumns = @JoinColumn(name = "colaborador_id"),
+            inverseJoinColumns = @JoinColumn(name = "beneficio_id")
+    )
+    private Set<Beneficio> beneficios = new HashSet<>();
+
     public Colaborador() {
     }
 
-    public Colaborador(String nome, Long cpf, String cargo, BigDecimal salario, LocalDate dataAdmissao, String email, Long telefone, String endereco) {
+    public Colaborador(String nome, Long cpf, String cargo, BigDecimal salario, String dataAdmissao, String email, Long telefone, String endereco) {
         this.nome = nome;
         this.cpf = cpf;
         this.cargo = cargo;
         this.salario = salario;
-        this.dataAdmissao = dataAdmissao;
+        this.dataAdmissao = LocalDate.parse(dataAdmissao);
         this.email = email;
         this.telefone = telefone;
         this.endereco = endereco;
+    }
+
+    public Set<Beneficio> getBeneficios() {
+        return beneficios;
+    }
+
+    public void setBeneficios(Set<Beneficio> beneficios) {
+        this.beneficios = beneficios;
     }
 
     public Long getId() {
